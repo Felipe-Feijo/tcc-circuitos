@@ -39,7 +39,7 @@ Baixe o `CircuitEditor.exe` e execute. Disponível para Windows.
 
 ## Executando a partir do código-fonte
 
-Requer Python 3.14.
+Testado com Python 3.13 e 3.14 (64 bits, Windows).
 
 ```bash
 git clone https://github.com/Felipe-Feijo/tcc-circuitos.git
@@ -66,18 +66,28 @@ pip install -r requirements-dev.txt
 As dependências são gerenciadas com [pip-tools](https://github.com/jazzband/pip-tools):
 
 - `requirements.in`: dependências diretas da aplicação.
-- `requirements-dev.in`: ferramentas de desenvolvimento (inclui o `requirements.in`).
+- `requirements-dev.in`: ferramentas de desenvolvimento. Inclui o
+  `requirements.in` e usa o `requirements.txt` como restrição (`-c`), de modo
+  que as bibliotecas da aplicação (numpy, scipy, PyQt6 etc.) ficam nas mesmas
+  versões nos dois ambientes. Assim, os testes e o executável usam exatamente
+  as versões declaradas no `requirements.txt`.
 - `requirements.txt` / `requirements-dev.txt`: versões travadas, geradas
   automaticamente. Não edite à mão.
 
 Para adicionar ou atualizar uma dependência, edite o `.in` correspondente e
-recompile:
+recompile, sempre nesta ordem (o `requirements-dev.txt` depende do
+`requirements.txt`) e com a mesma versão de Python (os arquivos atuais foram
+gerados com Python 3.13):
 
 ```bash
 pip-compile requirements.in
 pip-compile requirements-dev.in
 pip install -r requirements-dev.txt
 ```
+
+Para atualizar uma biblioteca da aplicação, use
+`pip-compile --upgrade-package <nome> requirements.in` e depois recompile o
+`requirements-dev.in`.
 
 ### Testes
 
@@ -115,6 +125,21 @@ pyinstaller --clean CircuitEditor-onefile.spec
 
 Em versões empacotadas sem console, erros são gravados em
 `circuit_editor.log`, ao lado do executável.
+
+## Versões
+
+As versões seguem o formato `MAJOR.MINOR.PATCH`
+([versionamento semântico](https://semver.org/lang/pt-BR/)):
+
+- **MAJOR**: mudanças incompatíveis (ex.: arquivos de circuito antigos deixam
+  de abrir);
+- **MINOR**: funcionalidades novas compatíveis com as anteriores;
+- **PATCH**: apenas correções.
+
+O número da versão fica em um único lugar, [`version.py`](version.py), e
+aparece em *Ajuda > Sobre* e nas propriedades do executável. Cada release
+corresponde a uma tag `vMAJOR.MINOR.PATCH` no Git (ex.: `v1.0.0`) e a um
+release no GitHub com o executável gerado a partir dessa tag.
 
 ## Arquitetura
 

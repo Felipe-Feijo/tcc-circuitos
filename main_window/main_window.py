@@ -23,6 +23,7 @@ from graphics.view import GraphicsView
 from simulation.simulation_session import SimulationSession
 from persistence.file_session import SceneFileSession
 from main_window.report_resolution import resolve_report
+from version import __version__
 
 from .actions import create_actions
 from .ui.menus import create_menus
@@ -238,7 +239,7 @@ class MainWindow(QMainWindow):
                 "Circuit Editor\n"
                 "Pneumatic and Hydraulic Systems\n\n"
                 "Built with PyQt6"
-            )
+            ) + "\n\n" + self.tr("Version {0}").format(__version__)
         )
 
     def on_change_font_size(self):

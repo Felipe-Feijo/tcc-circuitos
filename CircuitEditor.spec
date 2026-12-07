@@ -10,7 +10,13 @@
 # para spacing/offsets), e os *_layout_config.json de circuit_generator/ nao
 # sao coletados automaticamente pelo PyInstaller.
 
+import sys
+
 from PyInstaller.utils.hooks import collect_data_files, copy_metadata
+
+# Version metadata comes from version.py (single source of truth).
+sys.path.insert(0, SPECPATH)
+from scripts.pyinstaller_version import make_version_info
 
 a = Analysis(
     ['app.py'],
@@ -61,6 +67,7 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    version=make_version_info(),
 )
 
 coll = COLLECT(

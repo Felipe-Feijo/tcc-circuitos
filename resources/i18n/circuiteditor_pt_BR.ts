@@ -664,6 +664,11 @@ Sistemas Pneumáticos e Hidráulicos
 Desenvolvido com PyQt6</translation>
     </message>
     <message>
+        <location filename="..\..\main_window\main_window.py" line="242" />
+        <source>Version {0}</source>
+        <translation>Versão {0}</translation>
+    </message>
+    <message>
         <location filename="..\..\main_window\main_window.py" line="276" />
         <source>Add node</source>
         <translation>Adicionar nó</translation>

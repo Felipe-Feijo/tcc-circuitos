@@ -593,6 +593,11 @@ Built with PyQt6</source>
         <translation type="unfinished" />
     </message>
     <message>
+        <location filename="..\..\main_window\main_window.py" line="242" />
+        <source>Version {0}</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
         <location filename="..\..\main_window\main_window.py" line="276" />
         <source>Add node</source>
         <translation type="unfinished" />
